@@ -1,0 +1,61 @@
+# Fichiers générés par Android Studio
+*.iml
+*.hprof
+.idea/
+.gradle/
+local.properties
+*.log
+
+# Build
+/build/
+/captures/
+/outputs/
+/generated/
+/intermediates/
+/tmp/
+/.externalNativeBuild
+
+# Fichiers de configuration système
+.DS_Store
+Thumbs.db
+
+# Fichiers de dépendances
+*.jar
+*.aar
+*.keystore
+
+# Fichiers Kotlin
+*.class
+*.kotlin_module
+*.kapt/
+
+# Fichiers liés à Android
+*.apk
+*.ap_
+*.dex
+*.so
+*.nar
+*.bin
+*.cache
+*.orig
+*.pyc
+*.pyo
+
+# Fichiers de test
+*.tmp
+*.swp
+*.swo
+*.bak
+*.rej
+
+# ProGuard
+/proguard/
+
+
+# JetBrains IDE
+*.iws
+*.ipr
+
+# Kotlin specific
+build/
+out/
