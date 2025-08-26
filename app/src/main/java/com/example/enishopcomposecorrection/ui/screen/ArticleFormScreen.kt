@@ -2,6 +2,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.DropdownMenu
@@ -15,11 +16,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.enishopcomposecorrection.ui.common.FormRowSurface
-
+import com.example.enishopcomposecorrection.ui.common.FormTextRow
 
 
 //Création d'un composant de type Liste Déroulante pour les catégories
@@ -73,5 +75,59 @@ fun DropdownCategories() {
                 }
             }
         }
+    }
+}
+
+/* Création du composants formulaire complet intégrant les 3 champs 'texte' créés à partir
+de la classe générique FormTextRow() */
+
+@Composable
+fun ArticleForm(
+    modifier: Modifier = Modifier
+) {
+
+    /* On stocke à nouveau les états de chaque champs pour ne pas les perdre en cas de changement
+    de format d'affichage. On y définit également les valeurs par défaut */
+    var name by rememberSaveable {
+        mutableStateOf("")
+    }
+    var description by rememberSaveable {
+        mutableStateOf("")
+    }
+    var price by rememberSaveable {
+        mutableStateOf("")
+    }
+
+    // Le composant principal est une colonne contenant tous les champs input et leurs labels.
+    Column {
+        FormTextRow(
+            label = "Titre",
+            value = name,
+            /* Fonction lamba a un seul paramètre représenté par it dans sa forme la plus simple
+            et serait l'équivalent de :
+            onValueChange = { newValue: String ->
+                name = newValue
+                }
+            */
+            onValueChange = {
+                name = it
+            }
+        )
+        FormTextRow(
+            label = "Description",
+            value = description,
+            onValueChange = {
+                description = it
+            }
+        )
+        FormTextRow(
+            label = "Prix",
+            value = price,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            onValueChange = {
+                price = it
+            }
+        )
+        DropdownCategories()
     }
 }
