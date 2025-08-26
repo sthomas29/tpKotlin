@@ -1,19 +1,24 @@
 package com.example.enishopcomposecorrection.ui.common
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -68,4 +73,54 @@ fun TopBar() {
     TopAppBar(
         title = { TitleApp() }
     )
+}
+
+// Création d'un composant générique définissant un espace spécifique pour les formulaires
+// Sera utilisé pour le menu déroulant "Catégorie" et pour tous les champs du formulaire
+@Composable
+fun FormRowSurface(
+    // Injection du Modifier pour définir le format de la forme.
+    modifier: Modifier = Modifier,
+
+    //Définition d'un  composant injectable de type @Composable
+    //Permet l'injection de n'importe quel type de composant à l'utilisation de cette méthode générique
+    formRow: @Composable () -> Unit
+) {
+    // Définition d'une surface de taille et format fixe. C'est l'encadré e
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
+        modifier = modifier.padding(4.dp)
+    ) {
+        // C'est ici qu'on place le composant qui aura été 'injecté' dans la fonction.
+        formRow()
+    }
+}
+
+
+// Composant standard de type TextField (input HTML) permettant l'affichage selon l'espace défini
+// dans le FormRowSurface
+@Composable
+fun FormTextRow(
+    modifier: Modifier = Modifier,
+    label: String,
+    value: String = "",
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    onValueChange: (String) -> Unit
+) {
+    FormRowSurface {
+        Column(modifier = Modifier.padding(8.dp)) {
+            Text(
+                text = label, Modifier.padding(top = 4.dp, bottom = 4.dp), fontSize = 24.sp
+            )
+            TextField(
+                value = value,
+                onValueChange = onValueChange,
+                textStyle = MaterialTheme.typography.titleLarge,
+                modifier = Modifier
+                    .fillMaxWidth(),
+                keyboardOptions = keyboardOptions
+            )
+        }
+    }
 }
