@@ -7,7 +7,7 @@ import java.util.Date
 
 private const val TAG = "ArticleDAOMemoryImpl"
 
-class ArticleDaoMemoryImpl : ArticleDAO{
+class ArticleDAOMemoryImpl : ArticleDAO{
 
     // Bloc statique
     companion object{
