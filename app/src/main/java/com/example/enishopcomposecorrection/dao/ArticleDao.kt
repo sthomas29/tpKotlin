@@ -3,7 +3,7 @@ package com.example.enishopcomposecorrection.dao
 import com.example.enishopcomposecorrection.bo.Article
 
 
-interface ArticleDAO {
+interface ArticleDao {
 
 
     fun insert(article: Article): Long

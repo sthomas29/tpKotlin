@@ -2,12 +2,12 @@ package com.example.enishopcomposecorrection.dao.memory
 
 import android.util.Log
 import com.example.enishopcomposecorrection.bo.Article
-import com.example.enishopcomposecorrection.dao.ArticleDAO
+import com.example.enishopcomposecorrection.dao.ArticleDao
 import java.util.Date
 
 private const val TAG = "ArticleDAOMemoryImpl"
 
-class ArticleDAOMemoryImpl : ArticleDAO{
+class ArticleDaoMemoryImpl : ArticleDao{
 
     // Bloc statique
     companion object{

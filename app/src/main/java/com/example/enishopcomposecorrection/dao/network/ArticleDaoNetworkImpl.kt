@@ -1,12 +1,12 @@
 package com.example.enishopcomposecorrection.dao.network
 
 import com.example.enishopcomposecorrection.bo.Article
-import com.example.enishopcomposecorrection.dao.ArticleDAO
+import com.example.enishopcomposecorrection.dao.ArticleDao
 
 
 private const val TAG = "ArticleDAONetworkImpl"
 
-class ArticleDAONetworkImpl : ArticleDAO{
+class ArticleDaoNetworkImpl : ArticleDao{
 
     // Bloc statique
     companion object{

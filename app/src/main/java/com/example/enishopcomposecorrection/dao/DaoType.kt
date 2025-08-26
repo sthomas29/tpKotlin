@@ -1,6 +1,6 @@
 package com.example.enishopcomposecorrection.dao
 
-enum class DAOType {
+enum class DaoType {
     MEMORY,
     NETWORK
 }
