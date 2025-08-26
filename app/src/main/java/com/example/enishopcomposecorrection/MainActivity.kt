@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.enishopcomposecorrection.repository.ArticleRepository
+import com.example.enishopcomposecorrection.ui.screen.ArticleDetailScreen
 import com.example.enishopcomposecorrection.ui.theme.EniShopComposeCorrectionTheme
 
 private const val TAG = "MainActivity"
@@ -25,9 +26,17 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Greeting("World !")
+
+                    // Numéro d'article à afficher au format Long
+                    val numArticle = 2L
+
                     val articleRepository = ArticleRepository()
-                    Log.i(TAG, "Article : " + articleRepository.getArticle(1))
+                    val article = articleRepository.getArticle(numArticle)
+                    if (article != null) {
+                        ArticleDetailScreen(article = article)
+                    }
+
+                    Log.i(TAG, "Article : " + articleRepository.getArticle(numArticle))
                 }
             }
         }
