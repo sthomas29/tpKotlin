@@ -44,6 +44,7 @@ fun DropdownCategories() {
                 value = selectedText,
                 onValueChange = {},
                 enabled = false,
+                //Ici, on insère l'icone ArrowDropDown qui recevra le clic du menu déroulant
                 trailingIcon = {
                     Icon(
                         imageVector = Icons.Default.ArrowDropDown,
@@ -130,4 +131,13 @@ fun ArticleForm(
         )
         DropdownCategories()
     }
+}
+
+
+/* Fonction de débug, @preview permet l'affichage du composant directement dans Android Studio sans
+être déployé sur le mobile ou l'émulateur.*/
+@Preview
+@Composable
+fun ArticleFormPreview() {
+    ArticleForm()
 }
