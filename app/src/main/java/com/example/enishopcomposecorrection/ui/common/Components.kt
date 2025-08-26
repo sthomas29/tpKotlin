@@ -1,0 +1,71 @@
+package com.example.enishopcomposecorrection.ui.common
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * On se réfère ici à la librairie Matérial3, cf la doc sur leur site :
+ https://developer.android.com/reference/kotlin/androidx/compose/ui/package-summary
+
+ */
+
+// Composants d'affichage globaux à l'application
+
+// Composant Title
+@Composable
+fun TitleApp(modifier: Modifier = Modifier) {
+
+    // Définition des paramètres d'affichage
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier
+            .fillMaxWidth()
+            .height(80.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Ajout d'une icone
+            Icon(
+                imageVector = Icons.Default.ShoppingCart,
+                contentDescription = "Shop",
+                modifier = Modifier.size(40.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = "ENI-SHOP",
+                color = MaterialTheme.colorScheme.tertiary,
+                fontSize = 40.sp
+            )
+        }
+    }
+}
+
+// Annotation concernant l'utilisation d'une classe expérimentale (TopAppBar)
+@OptIn(ExperimentalMaterial3Api::class)
+// Création du composant
+@Composable
+fun TopBar() {
+    TopAppBar(
+        title = { TitleApp() }
+    )
+}
