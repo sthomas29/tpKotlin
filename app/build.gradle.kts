@@ -1,3 +1,5 @@
+import org.gradle.kotlin.dsl.implementation
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
@@ -5,12 +7,12 @@ plugins {
 
 android {
     namespace = "com.example.enishopcomposecorrection"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.enishopcomposecorrection"
-        minSdk = 26
-        targetSdk = 34
+        minSdk = 27
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -69,6 +71,7 @@ dependencies {
 
     // Lifecycle
     implementation(libs.androidx.lifecycle.runtime.ktx.v292)
+    // implementation ("androidx.lifecycle:lifecycle-runtime-compose:2.7.0")
 
     // Jetpack Compose ViewModel integration
     implementation(libs.androidx.lifecycle.viewmodel.compose)
