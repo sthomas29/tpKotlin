@@ -82,4 +82,8 @@ dependencies {
 
     //AsyncImage
     implementation(libs.coil.compose)
+
+    // Ajout librairies Material-icon étendues
+    implementation(libs.androidx.material.icons.extended)
+
 }
