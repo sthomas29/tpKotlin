@@ -11,4 +11,6 @@ interface ArticleDao {
 
     fun findById(id: Long): Article?
 
+    fun findAll(): List<Article>
+
 }
