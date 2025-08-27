@@ -15,6 +15,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -22,11 +25,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.enishopcompose.utils.DateConverter
 import com.example.enishopcomposecorrection.bo.Article
 import com.example.enishopcomposecorrection.repository.ArticleRepository
 import com.example.enishopcomposecorrection.ui.common.TopBar
+import com.example.enishopcomposecorrection.vm.ArticleDetailViewModel
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -35,9 +40,26 @@ import java.util.Locale
 fun ArticleDetailScreen(
     // Injection de dépendances (Modifier) pour paramétrage visuel du composant
     modifier: Modifier = Modifier,
-    // Injection d'un objet article
-    article: Article,
+
+    /* Suppression de l'article injecté ici pour le récupérer via le viewModel avec
+       la méthode LaunchedEffet() */
+    // article: Article,
+
+    // Paramètre idArticle pour récupération dans le ArticleDetaiViewModel
+    articleId: Long,
+
+    // Injection ViewModel en utilisant la Factory qui fourni l'instance
+    articleDetailViewModel: ArticleDetailViewModel = viewModel(factory = ArticleDetailViewModel.Factory)
 ) {
+
+    // Méthode permettant d'initialiser l'article dans le viewModel via la méthode init
+    LaunchedEffect(Unit) {
+        articleDetailViewModel.initArticle(articleId)
+    }
+
+    //Récupération de l'article via le viewModel afin de maintenir le fonctionnement
+    val article by articleDetailViewModel.article.collectAsState()
+
 
     // Création de l'écran et ajout de la topbar
     Scaffold(
