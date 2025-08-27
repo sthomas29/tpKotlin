@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
                     // Numéro d'article à afficher au format Long
                     val numArticle = 2L
 
-                    ArticleListScreen()
+                    ArticleDetailScreen(numArticle)
                     Log.i(TAG, "Article : " + ArticleRepository().getArticle(numArticle))
 
                 }
