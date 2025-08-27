@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.enishopcomposecorrection.bo.Article
 import com.example.enishopcomposecorrection.repository.ArticleRepository
 import com.example.enishopcomposecorrection.ui.screen.ArticleDetailScreen
+import com.example.enishopcomposecorrection.ui.screen.ArticleListScreen
 import com.example.enishopcomposecorrection.ui.theme.EniShopComposeCorrectionTheme
 
 private const val TAG = "MainActivity"
@@ -32,7 +33,7 @@ class MainActivity : ComponentActivity() {
                     // Numéro d'article à afficher au format Long
                     val numArticle = 2L
 
-                    ArticleFormScreen()
+                    ArticleListScreen()
                     Log.i(TAG, "Article : " + ArticleRepository().getArticle(numArticle))
 
                 }
