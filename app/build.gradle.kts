@@ -67,6 +67,12 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
+    // Lifecycle
+    implementation(libs.androidx.lifecycle.runtime.ktx.v292)
+
+    // Jetpack Compose ViewModel integration
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+
     //AsyncImage
     implementation(libs.coil.compose)
 }
