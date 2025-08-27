@@ -5,10 +5,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Done
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -82,4 +89,53 @@ fun ArticleList(
             ArticleItem(article = it)
         }
     }
+}
+
+// Ajout du composant d'affichage du filtre horizontal des catégories
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CategoryFilterChip(
+    modifier: Modifier = Modifier,
+    // Injection de la liste de Catégories
+    categories: List<String>,
+    // Injectiond de la catégorie à sélectionner
+    selectedCategory: String,
+    //Injection de la foncion lambda pour l'action click sur le menu.
+    onCategoryClick: (String) -> Unit
+) {
+    // Le composant à utiliser est le LazyRow pour le défilement horizontal
+    LazyRow {
+        items(categories) { category ->
+
+            // Les FilterChip représente chaque bouton de la liste horizontale
+            FilterChip(
+                modifier = modifier.padding(4.dp),
+                selected = category == selectedCategory,
+                onClick = {
+                    if (category == selectedCategory) {
+                        onCategoryClick("")
+                    } else {
+                        onCategoryClick(category)
+                    }
+                },
+                label = {
+                    Text(text = category.replaceFirstChar { it.uppercase() })
+                },
+
+                // Ajout d'un validTick si le chip est effectivement sélectionné
+                leadingIcon = if (category == selectedCategory) {
+                    {
+                        Icon(
+                            imageVector = Icons.Default.Done,
+                            contentDescription = "Done icon"
+                        )
+                    }
+                } else {
+                    null
+                }
+            )
+        }
+    }
+
 }
