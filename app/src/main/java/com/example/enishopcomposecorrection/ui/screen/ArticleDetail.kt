@@ -1,5 +1,7 @@
 package com.example.enishopcomposecorrection.ui.screen
 
+import android.content.Intent
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,6 +22,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -29,24 +32,25 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.enishopcompose.utils.DateConverter
 import com.example.enishopcomposecorrection.bo.Article
-import com.example.enishopcomposecorrection.repository.ArticleRepository
 import com.example.enishopcomposecorrection.ui.common.TopBar
 import com.example.enishopcomposecorrection.vm.ArticleDetailViewModel
 import java.text.NumberFormat
 import java.util.Locale
+import androidx.core.net.toUri
+import com.example.enishopcomposecorrection.repository.ArticleRepository
 
 // Composant d'affichage principal
 @Composable
 fun ArticleDetailScreen(
-    // Injection de dépendances (Modifier) pour paramétrage visuel du composant
-    modifier: Modifier = Modifier,
-
     /* Suppression de l'article injecté ici pour le récupérer via le viewModel avec
        la méthode LaunchedEffet() */
     // article: Article,
 
     // Paramètre idArticle pour récupération dans le ArticleDetaiViewModel
     articleId: Long,
+
+    // Injection de dépendances (Modifier) pour paramétrage visuel du composant
+    modifier: Modifier = Modifier,
 
     // Injection ViewModel en utilisant la Factory qui fourni l'instance
     articleDetailViewModel: ArticleDetailViewModel = viewModel(factory = ArticleDetailViewModel.Factory)
@@ -83,6 +87,9 @@ fun ArticleDetail(
     modifier: Modifier = Modifier,
 ) {
 
+    // Récupération du contexte courant
+    val context = LocalContext.current
+
     // Définition de l'affichage du composant enfant dans le parent : 1 seule colonne
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -96,7 +103,16 @@ fun ArticleDetail(
             style = MaterialTheme.typography.titleMedium,
             fontSize = 30.sp,
             modifier = Modifier
-                .padding(16.dp),
+                .padding(16.dp)
+                .clickable {
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        //Uri.parse("https://www.google.fr/search?q=eni+shop+${article.name}")
+                        "https://www.google.fr/search?q=eni+shop+${article.name}".toUri()
+                    ).also {
+                        context.startActivity(it)
+                    }
+                },
             textAlign = TextAlign.Justify,
             lineHeight = 1.em
         )
@@ -154,12 +170,4 @@ fun ArticleDetail(
             Text("Favoris ?")
         }
     }
-}
-
-@Preview
-@Composable
-fun Preview() {
-    val article = ArticleRepository().getArticle(1)
-    ArticleDetailScreen(article = article!!)
-
 }
