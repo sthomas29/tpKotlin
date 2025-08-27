@@ -18,12 +18,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.enishopcompose.utils.DateConverter
 import com.example.enishopcomposecorrection.bo.Article
+import com.example.enishopcomposecorrection.repository.ArticleRepository
 import com.example.enishopcomposecorrection.ui.common.TopBar
 import java.text.NumberFormat
 import java.util.Locale
@@ -130,4 +132,12 @@ fun ArticleDetail(
             Text("Favoris ?")
         }
     }
+}
+
+@Preview
+@Composable
+fun Preview() {
+    val article = ArticleRepository().getArticle(1)
+    ArticleDetailScreen(article = article!!)
+
 }
