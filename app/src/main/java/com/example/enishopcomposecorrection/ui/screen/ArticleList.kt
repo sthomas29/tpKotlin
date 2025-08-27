@@ -42,7 +42,7 @@ import com.example.enishopcomposecorrection.ui.common.TopBar
 import com.example.enishopcomposecorrection.vm.ArticleListViewModel
 
 
-// Cééation du composant affichant un article
+// Création du composant affichant un article
 @Composable
 fun ArticleItem(article: Article = Article()) {
     FormRowSurface()
@@ -181,7 +181,7 @@ fun ArticleListScreen(
                 .fillMaxSize()
                 .padding(it)
         ) {
-            Column() {
+            Column {
 
                 CategoryFilterChip(
                     categories = categories,
