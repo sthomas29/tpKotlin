@@ -12,7 +12,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.enishopcomposecorrection.bo.Article
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.enishopcomposecorrection.repository.ArticleRepository
 import com.example.enishopcomposecorrection.ui.screen.ArticleDetailScreen
 import com.example.enishopcomposecorrection.ui.screen.ArticleListScreen
@@ -29,18 +32,72 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-
-                    // Numéro d'article à afficher au format Long
-                    val numArticle = 2L
-
-                    ArticleDetailScreen(numArticle)
-                    Log.i(TAG, "Article : " + ArticleRepository().getArticle(numArticle))
-
+                    // On appelle le composant app qui utilise donc désormais la page 'Catalogue'
+                    // en page par défaut.
+                    EniShopApp()
                 }
             }
         }
     }
 }
+
+// Création du composant qui instancie le routage en s'appuyant sur les routes définies
+// dans EniShopNavHost
+@Composable
+fun EniShopApp(modifier: Modifier = Modifier) {
+
+    val navController = rememberNavController()
+    EniShopNavHost(navController = navController)
+}
+
+// Composant principal de navigation
+@Composable
+fun EniShopNavHost(
+
+    // injection du navController pour permettre ici la navigation entre les pages
+    navController: NavHostController,
+    modifier: Modifier = Modifier
+) {
+
+    // Conteneur de la navigation, affiche les pages en fonction des routes passées en argument
+    NavHost(
+        navController = navController,
+        startDestination = EniShopHome.route,
+        modifier = modifier
+    ) {
+
+        // Définition de la route vers la page d'accueil (soit la liste des articles)
+        this.composable(
+            route = EniShopHome.route,
+        ) {
+            ArticleListScreen(
+                onClickOnArticleItem = {
+                    navController.navigate("${EniShopDetail.route}/$it")
+                },
+                navController = navController
+            )
+        }
+
+        // Définition de la route vers le formulaire d'ajout d'un article
+        this.composable(EniShopAdd.route) {
+            ArticleFormScreen(navController = navController)
+        }
+
+        // Définition de la route vers la page 'Détails' d'un article
+        this.composable(
+            route = EniShopDetail.routeWithArgs,
+            arguments = EniShopDetail.arguments
+        ) {
+            val articleId = it.arguments?.getLong(EniShopDetail.articleDetailArg) ?: 0
+            ArticleDetailScreen(
+                articleId = articleId,
+                navController = navController
+            )
+        }
+    }
+}
+
+
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
