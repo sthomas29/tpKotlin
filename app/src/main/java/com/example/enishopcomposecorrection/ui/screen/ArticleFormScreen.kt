@@ -29,6 +29,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
 import com.example.enishopcomposecorrection.ui.common.FormRowSurface
 import com.example.enishopcomposecorrection.ui.common.FormTextRow
 import com.example.enishopcomposecorrection.ui.common.TopBar
@@ -147,7 +148,8 @@ fun ArticleForm(
 du bouton de validation */
 @Composable
 fun ArticleFormScreen(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    navController: NavHostController
 ) {
     val contextForToast = LocalContext.current.applicationContext
     Scaffold(
@@ -182,11 +184,10 @@ fun ArticleFormScreen(
 }
 
 
-
 /* Fonction de débug, @preview permet l'affichage du composant directement dans Android Studio sans
 être déployé sur le mobile ou l'émulateur.*/
 @Preview
 @Composable
 fun ArticleFormScreenPreview() {
-    ArticleFormScreen()
+    ArticleForm()
 }

@@ -37,6 +37,7 @@ import com.example.enishopcomposecorrection.vm.ArticleDetailViewModel
 import java.text.NumberFormat
 import java.util.Locale
 import androidx.core.net.toUri
+import androidx.navigation.NavHostController
 import com.example.enishopcomposecorrection.repository.ArticleRepository
 
 // Composant d'affichage principal
@@ -53,7 +54,10 @@ fun ArticleDetailScreen(
     modifier: Modifier = Modifier,
 
     // Injection ViewModel en utilisant la Factory qui fourni l'instance
-    articleDetailViewModel: ArticleDetailViewModel = viewModel(factory = ArticleDetailViewModel.Factory)
+    articleDetailViewModel: ArticleDetailViewModel = viewModel(factory = ArticleDetailViewModel.Factory),
+
+    // On injecte le paramètres de navigation
+    navController: NavHostController
 ) {
 
     // Méthode permettant d'initialiser l'article dans le viewModel via la méthode init

@@ -35,6 +35,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.example.enishopcomposecorrection.bo.Article
 import com.example.enishopcomposecorrection.ui.common.FormRowSurface
@@ -156,7 +157,11 @@ fun ArticleListScreen(
     modifier: Modifier = Modifier,
     articleListViewModel: ArticleListViewModel = viewModel(
         factory = ArticleListViewModel.Factory
-    )
+    ),
+    // Ajout des 2 paramètres pour la navigation
+    onClickOnArticleItem: (Long) -> Unit,
+    navController: NavHostController
+
 ) {
 
     val articles by articleListViewModel.articles.collectAsState()
