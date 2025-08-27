@@ -198,3 +198,8 @@ fun ArticleListScreen(
 
     }
 }
+@Composable
+@Preview
+fun ArticleListPreview() {
+    ArticleListScreen()
+}
