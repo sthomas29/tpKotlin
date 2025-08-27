@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -13,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -60,5 +64,22 @@ fun ArticleItem(article: Article = Article()) {
             }
         }
     }
+}
 
+// Composant générant la liste à partir de l'ensemble des articles
+@Composable
+fun ArticleList(
+    // Injection du Modifier et d'une liste d'articles
+    modifier: Modifier = Modifier,
+    articleList: List<Article>
+) {
+    // Création d'une liste verticale avec un chargement lazy (au fur et à mesure du scroll)
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2)
+    ) {
+        //Le contenu est affiché à partir de la liste injectée et via la méthode items()
+        items(articleList) {
+            ArticleItem(article = it)
+        }
+    }
 }
