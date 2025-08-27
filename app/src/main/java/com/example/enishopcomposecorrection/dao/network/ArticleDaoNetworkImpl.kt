@@ -19,4 +19,8 @@ class ArticleDaoNetworkImpl : ArticleDao{
     override fun findById(id: Long): Article? {
         TODO()
     }
+
+    override fun findAll(): List<Article> {
+        TODO("Not yet implemented")
+    }
 }
