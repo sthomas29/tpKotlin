@@ -48,14 +48,19 @@ fun ArticleDetailScreen(
     // Paramètre idArticle pour récupération dans le ArticleDetaiViewModel
     articleId: Long,
 
+    // On injecte le paramètres de navigation
+    navController: NavHostController,
+
+    // Paramètres de gestion du toggle DarkThème dans le menu
+    isDarkThemeActivated: Boolean,
+    onDarkThemeToggle: (Boolean) -> Unit,
+
     // Injection de dépendances (Modifier) pour paramétrage visuel du composant
     modifier: Modifier = Modifier,
 
-    // Injection ViewModel en utilisant la Factory qui fourni l'instance
-    articleDetailViewModel: ArticleDetailViewModel = viewModel(factory = ArticleDetailViewModel.Factory),
+            // Injection ViewModel en utilisant la Factory qui fourni l'instance
+    articleDetailViewModel: ArticleDetailViewModel = viewModel(factory = ArticleDetailViewModel.Factory)
 
-    // On injecte le paramètres de navigation
-    navController: NavHostController
 ) {
 
     // Méthode permettant d'initialiser l'article dans le viewModel via la méthode init
@@ -70,7 +75,11 @@ fun ArticleDetailScreen(
     // Création de l'écran et ajout de la topbar
     Scaffold(
         // Injection du navController dans la TopBar pour intéragir avec la navigation depuis ce composant
-        topBar = { TopBar(navController = navController) }
+        topBar = { TopBar(
+            navController = navController,
+            isDarkThemeActivated = isDarkThemeActivated,
+            onDarkThemeToggle = onDarkThemeToggle
+        ) }
     ) {
         // Définition des paramètres d'affichage
         Column(

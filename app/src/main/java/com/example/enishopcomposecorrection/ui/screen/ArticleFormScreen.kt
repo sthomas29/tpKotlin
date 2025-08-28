@@ -148,13 +148,22 @@ fun ArticleForm(
 du bouton de validation */
 @Composable
 fun ArticleFormScreen(
+    navController: NavHostController,
+
+    // Paramètres de gestion du toggle DarkThème dans le menu
+    isDarkThemeActivated: Boolean,
+    onDarkThemeToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    navController: NavHostController
+
 ) {
     val contextForToast = LocalContext.current.applicationContext
     Scaffold(
         // Injection du navController dans la TopBar pour intéragir avec la navigation depuis ce composant
-        topBar = { TopBar(navController) },
+        topBar = { TopBar(
+            navController,
+            isDarkThemeActivated = isDarkThemeActivated,
+            onDarkThemeToggle = onDarkThemeToggle
+        ) },
         ) {
 
         Column(

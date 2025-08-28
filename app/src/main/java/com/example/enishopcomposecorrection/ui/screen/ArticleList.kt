@@ -102,9 +102,10 @@ fun ArticleItem(
 @Composable
 fun ArticleList(
     // Injection du Modifier et d'une liste d'articles
-    modifier: Modifier = Modifier,
     articleList: List<Article>,
-    onClickOnArticleItem: (Long) -> Unit
+    onClickOnArticleItem: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+
 ) {
     // Création d'une liste verticale avec un chargement lazy (au fur et à mesure du scroll)
     LazyVerticalGrid(
@@ -171,13 +172,19 @@ fun CategoryFilterChip(
 
 @Composable
 fun ArticleListScreen(
+
+    // Ajout des 2 paramètres pour la navigation
+    onClickOnArticleItem: (Long) -> Unit,
+    navController: NavHostController,
+
+    // Paramètres de gestion du toggle DarkThème dans le menu
+    isDarkThemeActivated: Boolean,
+    onDarkThemeToggle: (Boolean) -> Unit,
+
     modifier: Modifier = Modifier,
     articleListViewModel: ArticleListViewModel = viewModel(
         factory = ArticleListViewModel.Factory
     ),
-    // Ajout des 2 paramètres pour la navigation
-    onClickOnArticleItem: (Long) -> Unit,
-    navController: NavHostController
 
 ) {
 
@@ -197,7 +204,11 @@ fun ArticleListScreen(
 
     Scaffold(
         // Injection du navController dans la TopBar pour intéragir avec la navigation depuis ce composant
-        topBar = { TopBar(navController) },
+        topBar = { TopBar(
+            navController,
+            isDarkThemeActivated = isDarkThemeActivated,
+            onDarkThemeToggle = onDarkThemeToggle
+        ) },
         // on ajoute ici le floatingButton dans le scaffold de l'écran
         floatingActionButton = { ArticleListFAB(navController = navController)}
     ) {
