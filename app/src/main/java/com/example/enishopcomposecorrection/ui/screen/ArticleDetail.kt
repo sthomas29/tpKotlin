@@ -24,11 +24,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.example.enishopcompose.utils.DateConverter
 import com.example.enishopcomposecorrection.bo.Article
@@ -36,9 +37,6 @@ import com.example.enishopcomposecorrection.ui.common.TopBar
 import com.example.enishopcomposecorrection.vm.ArticleDetailViewModel
 import java.text.NumberFormat
 import java.util.Locale
-import androidx.core.net.toUri
-import androidx.navigation.NavHostController
-import com.example.enishopcomposecorrection.repository.ArticleRepository
 
 // Composant d'affichage principal
 @Composable
@@ -71,7 +69,8 @@ fun ArticleDetailScreen(
 
     // Création de l'écran et ajout de la topbar
     Scaffold(
-        topBar = { TopBar() }
+        // Injection du navController dans la TopBar pour intéragir avec la navigation depuis ce composant
+        topBar = { TopBar(navController = navController) }
     ) {
         // Définition des paramètres d'affichage
         Column(

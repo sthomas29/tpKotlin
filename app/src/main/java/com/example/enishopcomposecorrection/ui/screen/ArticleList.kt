@@ -35,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -197,7 +196,8 @@ fun ArticleListScreen(
     }
 
     Scaffold(
-        topBar = { TopBar() },
+        // Injection du navController dans la TopBar pour intéragir avec la navigation depuis ce composant
+        topBar = { TopBar(navController) },
         // on ajoute ici le floatingButton dans le scaffold de l'écran
         floatingActionButton = { ArticleListFAB(navController = navController)}
     ) {
