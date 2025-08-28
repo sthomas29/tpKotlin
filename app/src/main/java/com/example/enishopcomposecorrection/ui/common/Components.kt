@@ -23,15 +23,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -117,6 +113,7 @@ fun TopBar(
     // vérifie que la route n'est pas nulle et que l'écran est différent de Home
     // Alors affiche la flèche, sinon, ne l'affiche pas.
     val canNavigateBack = currentRoute != null && currentRoute != EniShopHome.route
+
     TopAppBar(
 
         //Ajout du bouton navigation dans la TopBar
@@ -185,6 +182,7 @@ fun TopBar(
 // Sera utilisé pour le menu déroulant "Catégorie" et pour tous les champs du formulaire
 @Composable
 fun FormRowSurface(
+
     // Injection du Modifier pour définir le format de la forme.
     modifier: Modifier = Modifier,
 
@@ -192,12 +190,14 @@ fun FormRowSurface(
     //Permet l'injection de n'importe quel type de composant à l'utilisation de cette méthode générique
     formRow: @Composable () -> Unit
 ) {
+
     // Définition d'une surface de taille et format fixe. C'est l'encadré e
     Surface(
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
         modifier = modifier.padding(4.dp)
     ) {
+
         // C'est ici qu'on place le composant qui aura été 'injecté' dans la fonction.
         formRow()
     }
