@@ -4,9 +4,15 @@ import ArticleFormScreen
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -20,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -27,7 +34,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.enishopcomposecorrection.ui.common.TopBar
 import com.example.enishopcomposecorrection.ui.screen.ArticleDetailScreen
-import com.example.enishopcomposecorrection.ui.screen.ArticleListFAB
 import com.example.enishopcomposecorrection.ui.screen.ArticleListScreen
 import com.example.enishopcomposecorrection.ui.theme.EniShopComposeCorrectionTheme
 
@@ -185,5 +191,30 @@ fun EniShopNavHost(
                 onDarkThemeToggle = onDarkThemeToggle
             )
         }
+    }
+}
+
+/*  Création du FloatingActionButton
+    Contient 3 éléments à minima :
+        - L'évènement click pour déterminer l'action à réaliser
+        - La forme  (shape)
+        - L'icone à utiliser
+* */
+@Composable
+fun ArticleListFAB(navController: NavHostController) {
+
+    FloatingActionButton(
+        onClick = {
+            navController.navigate(EniShopAdd.route) {
+                launchSingleTop = true
+            }
+        },
+        shape = CircleShape
+    ) {
+        Image(
+            imageVector = Icons.Default.Add,
+            contentDescription = "Add article",
+            modifier = Modifier.size(50.dp)
+        )
     }
 }
