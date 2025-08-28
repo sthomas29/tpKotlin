@@ -14,7 +14,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -32,7 +31,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.enishopcomposecorrection.ui.common.FormRowSurface
 import com.example.enishopcomposecorrection.ui.common.FormTextRow
-import com.example.enishopcomposecorrection.ui.common.TopBar
 
 
 //Création d'un composant de type Liste Déroulante pour les catégories
@@ -155,39 +153,28 @@ fun ArticleFormScreen(
     onDarkThemeToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 
-) {
+    ) {
     val contextForToast = LocalContext.current.applicationContext
-    Scaffold(
-        // Injection du navController dans la TopBar pour intéragir avec la navigation depuis ce composant
-        topBar = { TopBar(
-            navController,
-            isDarkThemeActivated = isDarkThemeActivated,
-            onDarkThemeToggle = onDarkThemeToggle
-        ) },
-        ) {
 
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = modifier
-                .verticalScroll(
-                    rememberScrollState()
-                )
-                .padding(it)
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp)
+    ) {
+        ArticleForm()
+        Spacer(modifier = Modifier.height(8.dp))
+        Button(
+            onClick = {
+                Toast.makeText(
+                    contextForToast,
+                    "L'article a été ajouté",
+                    Toast.LENGTH_LONG
+                ).show()
+            },
+            modifier = Modifier.padding(8.dp)
         ) {
-            ArticleForm()
-            Spacer(modifier = Modifier.height(8.dp))
-            Button(
-                onClick = {
-                    Toast.makeText(
-                        contextForToast,
-                        "L'article a été ajouté",
-                        Toast.LENGTH_LONG
-                    ).show()
-                },
-                modifier = Modifier.padding(8.dp)
-            ) {
-                Text(text = "Enregistrer")
-            }
+            Text(text = "Enregistrer")
         }
     }
 }

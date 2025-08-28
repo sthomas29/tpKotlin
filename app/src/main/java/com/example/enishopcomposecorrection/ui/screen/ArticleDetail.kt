@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,7 +32,6 @@ import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.example.enishopcompose.utils.DateConverter
 import com.example.enishopcomposecorrection.bo.Article
-import com.example.enishopcomposecorrection.ui.common.TopBar
 import com.example.enishopcomposecorrection.vm.ArticleDetailViewModel
 import java.text.NumberFormat
 import java.util.Locale
@@ -58,11 +56,10 @@ fun ArticleDetailScreen(
     // Injection de dépendances (Modifier) pour paramétrage visuel du composant
     modifier: Modifier = Modifier,
 
-            // Injection ViewModel en utilisant la Factory qui fourni l'instance
+    // Injection ViewModel en utilisant la Factory qui fourni l'instance
     articleDetailViewModel: ArticleDetailViewModel = viewModel(factory = ArticleDetailViewModel.Factory)
 
 ) {
-
     // Méthode permettant d'initialiser l'article dans le viewModel via la méthode init
     LaunchedEffect(Unit) {
         articleDetailViewModel.initArticle(articleId)
@@ -71,23 +68,14 @@ fun ArticleDetailScreen(
     //Récupération de l'article via le viewModel afin de maintenir le fonctionnement
     val article by articleDetailViewModel.article.collectAsState()
 
+    val contextForToast = LocalContext.current.applicationContext
 
-    // Création de l'écran et ajout de la topbar
-    Scaffold(
-        // Injection du navController dans la TopBar pour intéragir avec la navigation depuis ce composant
-        topBar = { TopBar(
-            navController = navController,
-            isDarkThemeActivated = isDarkThemeActivated,
-            onDarkThemeToggle = onDarkThemeToggle
-        ) }
+    // Définition des paramètres d'affichage
+    Column(
+        modifier = modifier.padding(16.dp)
     ) {
-        // Définition des paramètres d'affichage
-        Column(
-            modifier = modifier.padding(it)
-        ) {
-            // Imbrication du conposant d'affichage de l'article dans la page
-            ArticleDetail(article = article)
-        }
+        // Imbrication du conposant d'affichage de l'article dans la page
+        ArticleDetail(article = article)
     }
 }
 

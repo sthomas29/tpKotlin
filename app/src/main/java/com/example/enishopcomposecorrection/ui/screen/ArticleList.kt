@@ -3,9 +3,7 @@ package com.example.enishopcomposecorrection.ui.screen
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,7 +21,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -43,7 +40,6 @@ import coil.compose.AsyncImage
 import com.example.enishopcomposecorrection.EniShopAdd
 import com.example.enishopcomposecorrection.bo.Article
 import com.example.enishopcomposecorrection.ui.common.FormRowSurface
-import com.example.enishopcomposecorrection.ui.common.TopBar
 import com.example.enishopcomposecorrection.vm.ArticleListViewModel
 
 
@@ -56,8 +52,8 @@ fun ArticleItem(
 ) {
     FormRowSurface(
         modifier = modifier.clickable {
-        onClickOnArticleItem(article.id)
-    })
+            onClickOnArticleItem(article.id)
+        })
     {
         Column(
             modifier = Modifier
@@ -106,7 +102,7 @@ fun ArticleList(
     onClickOnArticleItem: (Long) -> Unit,
     modifier: Modifier = Modifier,
 
-) {
+    ) {
     // Création d'une liste verticale avec un chargement lazy (au fur et à mesure du scroll)
     LazyVerticalGrid(
         columns = GridCells.Fixed(2)
@@ -186,7 +182,7 @@ fun ArticleListScreen(
         factory = ArticleListViewModel.Factory
     ),
 
-) {
+    ) {
 
     val articles by articleListViewModel.articles.collectAsState()
     val categories by articleListViewModel.categories.collectAsState()
@@ -202,62 +198,18 @@ fun ArticleListScreen(
         articles
     }
 
-    Scaffold(
-        // Injection du navController dans la TopBar pour intéragir avec la navigation depuis ce composant
-        topBar = { TopBar(
-            navController,
-            isDarkThemeActivated = isDarkThemeActivated,
-            onDarkThemeToggle = onDarkThemeToggle
-        ) },
-        // on ajoute ici le floatingButton dans le scaffold de l'écran
-        floatingActionButton = { ArticleListFAB(navController = navController)}
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(it)
-        ) {
-            Column {
-
-                CategoryFilterChip(
-                    categories = categories,
-                    selectedCategory = selectedCategory,
-                    onCategoryClick = {
-                        selectedCategory = it
-                    }
-                )
-                ArticleList(
-                    articleList = filteredArticles,
-                    modifier = Modifier,
-                    onClickOnArticleItem = onClickOnArticleItem
-                )
+    Column(modifier = Modifier.padding(16.dp)) {
+        CategoryFilterChip(
+            categories = categories,
+            selectedCategory = selectedCategory,
+            onCategoryClick = {
+                selectedCategory = it
             }
-        }
-
-    }
-}
-
-/*  Création du FloatingActionButton
-    Contient 3 éléments à minima :
-        - L'évènement click pour déterminer l'action à réaliser
-        - La forme  (shape)
-        - L'icone à utiliser
-* */
-@Composable
-fun ArticleListFAB(navController: NavHostController) {
-
-    FloatingActionButton(
-        onClick = {
-            navController.navigate(EniShopAdd.route) {
-                launchSingleTop = true
-            }
-        },
-        shape = CircleShape
-    ) {
-        Image(
-            imageVector = Icons.Default.Add,
-            contentDescription = "Add article",
-            modifier = Modifier.size(50.dp)
+        )
+        ArticleList(
+            articleList = filteredArticles,
+            modifier = Modifier,
+            onClickOnArticleItem = onClickOnArticleItem
         )
     }
 }
