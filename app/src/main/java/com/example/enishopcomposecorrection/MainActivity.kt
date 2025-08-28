@@ -14,28 +14,33 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.enishopcomposecorrection.service.DataStoreManager
 import com.example.enishopcomposecorrection.ui.common.TopBar
 import com.example.enishopcomposecorrection.ui.screen.ArticleDetailScreen
 import com.example.enishopcomposecorrection.ui.screen.ArticleListScreen
 import com.example.enishopcomposecorrection.ui.theme.EniShopComposeCorrectionTheme
+import kotlinx.coroutines.launch
 
 private const val TAG = "MainActivity"
 
@@ -51,8 +56,21 @@ class MainActivity : ComponentActivity() {
             val navController = rememberNavController()
 
             // Récupération du thème en cours
-            val currentColorScheme = if (isDarkThemeActivated) darkColorScheme() else lightColorScheme()
+            val currentColorScheme =
+                if (isDarkThemeActivated) darkColorScheme() else lightColorScheme()
 
+            // Définition d'un scope pour l'exécution des méthodes 'suspend'
+            val scope = rememberCoroutineScope()
+
+            // Récupération du contexte courant pour
+            val context = LocalContext.current
+
+            // Lancement asynchrone de la récupération des données provenant du DataStoreManager
+            LaunchedEffect(Unit) {
+                DataStoreManager.isDarkThemeActivated(context).collect { saved ->
+                    isDarkThemeActivated = saved
+                }
+            }
             Scaffold(
                 /* Déplacement de la Topbar dans le composant principal et éviter la redondance
                    dans tous les écrans
@@ -61,11 +79,19 @@ class MainActivity : ComponentActivity() {
                     /*  ToggleableState.On applique le currentColorScheme spécifiquement ici
                         à la topbar car le thème global ne lui ai pas appliqué par défaut.
                     */
-                    MaterialTheme (colorScheme = currentColorScheme) {
+                    MaterialTheme(colorScheme = currentColorScheme) {
                         TopBar(
                             navController = navController,
                             isDarkThemeActivated = isDarkThemeActivated,
-                            onDarkThemeToggle = { isDarkThemeActivated = it },
+                            /*  Remplacement lambda par l'exécution de la méthode du DataStoreManager
+                                pour stocker les valeur dans le context de l'utilisateur
+                            */
+                            //onDarkThemeToggle = { isDarkThemeActivated = it },
+                            onDarkThemeToggle = { activated ->
+                                scope.launch {
+                                    DataStoreManager.setDarkThemeActivated(context, activated)
+                                }
+                            },
                             colorScheme = currentColorScheme,
                         )
                     }
@@ -81,7 +107,7 @@ class MainActivity : ComponentActivity() {
                 },
             ) {
                 // Redéfinition de la structure pour en simplifier la lecture
-                innerPadding ->
+                    innerPadding ->
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
