@@ -16,17 +16,22 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import com.example.enishopcomposecorrection.EniShopHome
 
 /**
  * On se réfère ici à la librairie Matérial3, cf la doc sur leur site :
@@ -70,8 +77,9 @@ fun TitleApp(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = "ENI-SHOP",
-                color = MaterialTheme.colorScheme.tertiary,
-                fontSize = 40.sp
+                //color = MaterialTheme.colorScheme.tertiary,
+                //color = colorScheme.onPrimary,
+                fontSize = 40.sp,
             )
         }
     }
@@ -89,9 +97,10 @@ fun TopBar(
     isDarkThemeActivated: Boolean,
 
     // Lambda exécuté au changement d'état du toggle button
-    onDarkThemeToggle: (Boolean) -> Unit
-) {
+    onDarkThemeToggle: (Boolean) -> Unit,
 
+    colorScheme: ColorScheme,
+) {
     /* Variable d'état persistante
     * rememberSaveable -> permet la persistance
     * mutableStateOf ->crée l'objet qui fera évoluer le composant à chaque changement d'état
@@ -100,15 +109,29 @@ fun TopBar(
     * coder.
     * */
     var expanded by rememberSaveable { mutableStateOf(false) }
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    // Récupération de la route actuelle pour tester et afficher (ou pas) la flèche retour dans
+    // la topbar
+    val currentRoute = navBackStackEntry?.destination?.route
 
+    // vérifie que la route n'est pas nulle et que l'écran est différent de Home
+    // Alors affiche la flèche, sinon, ne l'affiche pas.
+    val canNavigateBack = currentRoute != null && currentRoute != EniShopHome.route
     TopAppBar(
+
         //Ajout du bouton navigation dans la TopBar
         navigationIcon = {
+
             // Identifie dans le navController si l'affichage provient d'une autre page
-            if (navController.previousBackStackEntry != null) {
+            //if (navController.previousBackStackEntry != null) {
+            if (canNavigateBack) {
+
                 // Détermine le bouton et son action de retour à la précédent page
                 IconButton(onClick = { navController.popBackStack() }) {
-                    Icon(imageVector = Icons.Filled.ArrowBack, contentDescription = "Retour")
+                    Icon(
+                        imageVector = Icons.Filled.ArrowBack,
+                        contentDescription = "Retour"
+                    )
                 }
             }
         },
@@ -118,7 +141,8 @@ fun TopBar(
         actions = {
             // Ajout icone hamburger
             Icon(
-                imageVector = Icons.Default.Menu, contentDescription = null,
+                imageVector = Icons.Default.Menu,
+                contentDescription = "Menu",
 
                 // Quand on clique dessus, il change d'état (ouvert / fermé)
                 modifier = Modifier.clickable {
@@ -136,19 +160,24 @@ fun TopBar(
 
                 // Ici, il s'agit du bouton toggle représenté par l'objet Switch()
                 DropdownMenuItem(
-                    text = { Text("Dark Theme") },
+                    onClick = {},
+                    text = {
+                        Text("Dark Theme")
+                    },
                     trailingIcon = {
-
                         Switch(
                             checked = isDarkThemeActivated,
-                            onCheckedChange = { onDarkThemeToggle(it) }
+                            onCheckedChange = { isChecked ->
+                                //checked = it
+                                expanded = false
+                                onDarkThemeToggle(isChecked)
+                            }
                         )
                     },
-                    onClick = { /*TODO*/ }
                 )
 
             }
-        }
+        },
     )
 }
 
@@ -173,7 +202,6 @@ fun FormRowSurface(
         formRow()
     }
 }
-
 
 // Composant standard de type TextField (input HTML) permettant l'affichage selon l'espace défini
 // dans le FormRowSurface
