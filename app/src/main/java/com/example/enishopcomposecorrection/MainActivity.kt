@@ -2,21 +2,21 @@ package com.example.enishopcomposecorrection
 
 import ArticleFormScreen
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.enishopcomposecorrection.repository.ArticleRepository
 import com.example.enishopcomposecorrection.ui.screen.ArticleDetailScreen
 import com.example.enishopcomposecorrection.ui.screen.ArticleListScreen
 import com.example.enishopcomposecorrection.ui.theme.EniShopComposeCorrectionTheme
@@ -26,7 +26,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            EniShopComposeCorrectionTheme {
+
+            // Définition de la variable mutableSate pour le Light thème par défaut
+            var isDarkThemeActivated by rememberSaveable {
+                mutableStateOf(false)
+            }
+
+            EniShopComposeCorrectionTheme (darkTheme = isDarkThemeActivated) {
+
                 // A surface container using the 'background' color from the theme
                 Surface(
                     modifier = Modifier.fillMaxSize(),
@@ -34,7 +41,10 @@ class MainActivity : ComponentActivity() {
                 ) {
                     // On appelle le composant app qui utilise donc désormais la page 'Catalogue'
                     // en page par défaut.
-                    EniShopApp()
+                    EniShopApp(
+                        isDarkThemeActivated = isDarkThemeActivated,
+                        onDarkThemeToggle = { isActivated: Boolean -> false }
+                    )
                 }
             }
         }
@@ -44,10 +54,18 @@ class MainActivity : ComponentActivity() {
 // Création du composant qui instancie le routage en s'appuyant sur les routes définies
 // dans EniShopNavHost
 @Composable
-fun EniShopApp(modifier: Modifier = Modifier) {
+fun EniShopApp(
+    modifier: Modifier = Modifier,
+    isDarkThemeActivated: Boolean,
+    onDarkThemeToggle: (Boolean) -> Unit
+               ) {
 
     val navController = rememberNavController()
-    EniShopNavHost(navController = navController)
+    EniShopNavHost(
+        navController = navController,
+        isDarkThemeActivated = isDarkThemeActivated,
+        onDarkThemeToggle = onDarkThemeToggle
+    )
 }
 
 // Composant principal de navigation
@@ -56,7 +74,13 @@ fun EniShopNavHost(
 
     // injection du navController pour permettre ici la navigation entre les pages
     navController: NavHostController,
-    modifier: Modifier = Modifier
+
+    // Paramètres de gestion du toggle DarkThème dans le menu
+    isDarkThemeActivated: Boolean,
+    onDarkThemeToggle: (Boolean) -> Unit,
+
+    modifier: Modifier = Modifier,
+
 ) {
 
     // Conteneur de la navigation, affiche les pages en fonction des routes passées en argument
@@ -64,6 +88,7 @@ fun EniShopNavHost(
         navController = navController,
         startDestination = EniShopHome.route,
         modifier = modifier
+
     ) {
 
         // Définition de la route vers la page d'accueil (soit la liste des articles)
@@ -72,16 +97,23 @@ fun EniShopNavHost(
         ) {
             ArticleListScreen(
                 onClickOnArticleItem = {
-                    Log.i(TAG,"Clic sur l'article")
                     navController.navigate("${EniShopDetail.route}/$it")
                 },
-                navController = navController
+                navController = navController,
+
+                // Paramètres de gestion du toggle DarkThème dans le menu
+                isDarkThemeActivated = isDarkThemeActivated,
+                onDarkThemeToggle = onDarkThemeToggle
             )
         }
 
         // Définition de la route vers le formulaire d'ajout d'un article
         this.composable(EniShopAdd.route) {
-            ArticleFormScreen(navController = navController)
+            ArticleFormScreen(
+                navController = navController,
+                isDarkThemeActivated = isDarkThemeActivated,
+                onDarkThemeToggle = onDarkThemeToggle
+            )
         }
 
         // Définition de la route vers la page 'Détails' d'un article
@@ -92,7 +124,9 @@ fun EniShopNavHost(
             val articleId = it.arguments?.getLong(EniShopDetail.articleDetailArg) ?: 0
             ArticleDetailScreen(
                 articleId = articleId,
-                navController = navController
+                navController = navController,
+                isDarkThemeActivated = isDarkThemeActivated,
+                onDarkThemeToggle = onDarkThemeToggle
             )
         }
     }
