@@ -1,6 +1,7 @@
 package com.example.enishopcomposecorrection.ui.screen
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,13 +46,21 @@ import com.example.enishopcomposecorrection.vm.ArticleListViewModel
 
 // Création du composant affichant un article
 @Composable
-fun ArticleItem(article: Article = Article()) {
-    FormRowSurface()
+fun ArticleItem(
+    modifier: Modifier = Modifier,
+    article: Article = Article(),
+    onClickOnArticleItem: (Long) -> Unit
+) {
+    FormRowSurface(
+        modifier = modifier.clickable {
+        onClickOnArticleItem(article.id)
+    })
     {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(8.dp),
+
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Appel asynchrone pour récupération de l'image via l'api fakestore
@@ -91,7 +100,8 @@ fun ArticleItem(article: Article = Article()) {
 fun ArticleList(
     // Injection du Modifier et d'une liste d'articles
     modifier: Modifier = Modifier,
-    articleList: List<Article>
+    articleList: List<Article>,
+    onClickOnArticleItem: (Long) -> Unit
 ) {
     // Création d'une liste verticale avec un chargement lazy (au fur et à mesure du scroll)
     LazyVerticalGrid(
@@ -99,7 +109,11 @@ fun ArticleList(
     ) {
         //Le contenu est affiché à partir de la liste injectée et via la méthode items()
         items(articleList) {
-            ArticleItem(article = it)
+            ArticleItem(
+                article = it,
+                modifier = Modifier,
+                onClickOnArticleItem = onClickOnArticleItem
+            )
         }
     }
 }
@@ -196,7 +210,9 @@ fun ArticleListScreen(
                     }
                 )
                 ArticleList(
-                    articleList = filteredArticles
+                    articleList = filteredArticles,
+                    modifier = Modifier,
+                    onClickOnArticleItem = onClickOnArticleItem
                 )
             }
         }

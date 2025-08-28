@@ -72,6 +72,7 @@ fun EniShopNavHost(
         ) {
             ArticleListScreen(
                 onClickOnArticleItem = {
+                    Log.i(TAG,"Clic sur l'article")
                     navController.navigate("${EniShopDetail.route}/$it")
                 },
                 navController = navController
