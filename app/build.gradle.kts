@@ -86,4 +86,7 @@ dependencies {
     // Ajout librairies Material-icon étendues
     implementation(libs.androidx.material.icons.extended)
 
+    // Ajout implementation DataStore Preferences
+    implementation("androidx.datastore:datastore-preferences:1.1.7")
+
 }
