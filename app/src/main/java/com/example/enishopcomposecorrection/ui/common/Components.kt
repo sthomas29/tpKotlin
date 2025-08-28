@@ -1,6 +1,7 @@
 package com.example.enishopcomposecorrection.ui.common
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,16 +14,24 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -72,7 +81,26 @@ fun TitleApp(modifier: Modifier = Modifier) {
 @OptIn(ExperimentalMaterial3Api::class)
 // Création du composant
 @Composable
-fun TopBar(navController: NavHostController) {
+fun TopBar(
+    navController: NavHostController,
+    // Ajout des éléments permettant de gérer le Dark Thème
+
+    // Variable contenant le statut du Dark thème
+    isDarkThemeActivated: Boolean,
+
+    // Lambda exécuté au changement d'état du toggle button
+    onDarkThemeToggle: (Boolean) -> Unit
+) {
+
+    /* Variable d'état persistante
+    * rememberSaveable -> permet la persistance
+    * mutableStateOf ->crée l'objet qui fera évoluer le composant à chaque changement d'état
+    *
+    * Pour rappel, 'by' délegue à Kotlin, la gestion des accesseurs (Get & Set), plus besoin de les
+    * coder.
+    * */
+    var expanded by rememberSaveable { mutableStateOf(false) }
+
     TopAppBar(
         //Ajout du bouton navigation dans la TopBar
         navigationIcon = {
@@ -85,6 +113,42 @@ fun TopBar(navController: NavHostController) {
             }
         },
         title = { TitleApp() },
+
+        // Ajout du composant action définissant la zone droite du TopAppBar
+        actions = {
+            // Ajout icone hamburger
+            Icon(
+                imageVector = Icons.Default.Menu, contentDescription = null,
+
+                // Quand on clique dessus, il change d'état (ouvert / fermé)
+                modifier = Modifier.clickable {
+                    expanded = !expanded
+                }
+            )
+
+            // Le menu déroulant qui s'affiche selon la valeur de 'expandered
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false }
+            ) {
+
+                // Les items du menu déroulant
+
+                // Ici, il s'agit du bouton toggle représenté par l'objet Switch()
+                DropdownMenuItem(
+                    text = { Text("Dark Theme") },
+                    trailingIcon = {
+
+                        Switch(
+                            checked = isDarkThemeActivated,
+                            onCheckedChange = { onDarkThemeToggle(it) }
+                        )
+                    },
+                    onClick = { /*TODO*/ }
+                )
+
+            }
+        }
     )
 }
 
