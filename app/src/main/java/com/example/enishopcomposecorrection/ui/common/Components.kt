@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,10 +27,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
 
 /**
  * On se réfère ici à la librairie Matérial3, cf la doc sur leur site :
- https://developer.android.com/reference/kotlin/androidx/compose/ui/package-summary
+https://developer.android.com/reference/kotlin/androidx/compose/ui/package-summary
 
  */
 
@@ -69,9 +72,19 @@ fun TitleApp(modifier: Modifier = Modifier) {
 @OptIn(ExperimentalMaterial3Api::class)
 // Création du composant
 @Composable
-fun TopBar() {
+fun TopBar(navController: NavHostController) {
     TopAppBar(
-        title = { TitleApp() }
+        //Ajout du bouton navigation dans la TopBar
+        navigationIcon = {
+            // Identifie dans le navController si l'affichage provient d'une autre page
+            if (navController.previousBackStackEntry != null) {
+                // Détermine le bouton et son action de retour à la précédent page
+                IconButton(onClick = { navController.popBackStack() }) {
+                    Icon(imageVector = Icons.Filled.ArrowBack, contentDescription = "Retour")
+                }
+            }
+        },
+        title = { TitleApp() },
     )
 }
 
