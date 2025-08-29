@@ -4,11 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.example.enishopcomposecorrection.bo.Article
+import com.example.enishopcomposecorrection.com.example.enishopcomposecorrection.db.AppDatabase
 import com.example.enishopcomposecorrection.repository.ArticleRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-class ArticleDetailViewModel(private val articleRepository: ArticleRepository): ViewModel(){
+class ArticleDetailViewModel(private val articleRepository: ArticleRepository) : ViewModel() {
 
     // attribut privé mutable
     private val _article = MutableStateFlow<Article>(Article())
@@ -16,6 +17,10 @@ class ArticleDetailViewModel(private val articleRepository: ArticleRepository): 
     //attribut immutable visible de l'extérieur avec le get
     val article: StateFlow<Article>
         get() = _article
+
+    private val _checkedFav = MutableStateFlow(false)
+    val checkedFav: StateFlow<Boolean>
+        get() = _checkedFav
 
     // Initiatialisation de l'article depuis le repository
     fun initArticle(id: Long) {
@@ -37,7 +42,10 @@ class ArticleDetailViewModel(private val articleRepository: ArticleRepository): 
                 val application =
                     checkNotNull(extras[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY])
                 return ArticleDetailViewModel(
-                    ArticleRepository()
+                    ArticleRepository(
+                        // injection de la connexion à la base Room pour article DAO
+                        AppDatabase.getInstance(application.applicationContext).articleDAO()
+                    )
                 ) as T
             }
 
