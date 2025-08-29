@@ -2,12 +2,16 @@ package com.example.enishopcomposecorrection.vm
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.example.enishopcomposecorrection.bo.Article
 import com.example.enishopcomposecorrection.com.example.enishopcomposecorrection.db.AppDatabase
+import com.example.enishopcomposecorrection.dao.DaoType
 import com.example.enishopcomposecorrection.repository.ArticleRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 class ArticleDetailViewModel(private val articleRepository: ArticleRepository) : ViewModel() {
 
@@ -27,6 +31,28 @@ class ArticleDetailViewModel(private val articleRepository: ArticleRepository) :
         val currentArticle = articleRepository.getArticle(id)
         if (currentArticle != null) {
             _article.value = currentArticle
+        }
+    }
+
+    // Modifie la valeur de la checkBox
+    fun updateCheckBox(){
+        _checkedFav.value = !_checkedFav.value
+    }
+
+    fun addArticle() {
+        // Lancement d'une coroutine avec un context optimisé poru les E/S bdd, fichiers, réseau
+        viewModelScope.launch(Dispatchers.IO) {
+
+            // Appel de la méthode du repository
+            articleRepository.addArticle(article.value, DaoType.ROOM)
+        }
+    }
+
+    fun deleteArticle() {
+        // Lancement d'une coroutine avec un context optimisé poru les E/S bdd, fichiers, réseau
+        viewModelScope.launch(Dispatchers.IO) {
+            // Appel de la méthode du repository
+            articleRepository.deleteArticle(article.value, DaoType.ROOM)
         }
     }
 
