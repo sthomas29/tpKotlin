@@ -7,7 +7,7 @@ import androidx.room.Query
 import com.example.enishopcomposecorrection.bo.Article
 
 @Dao
-interface ArticleDao {
+interface ArticleDAO {
 
     @Insert
     fun insert(article: Article): Long

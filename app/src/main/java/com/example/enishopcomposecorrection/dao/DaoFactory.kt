@@ -1,12 +1,12 @@
 package com.example.enishopcomposecorrection.dao
 
-import com.example.enishopcomposecorrection.dao.memory.ArticleDaoMemoryImpl
+import com.example.enishopcomposecorrection.dao.memory.ArticleDAOMemoryImpl
 
 class DaoFactory {
     companion object {
-        fun createArticleDao(type: DaoType): ArticleDao {
+        fun createArticleDao(type: DaoType): ArticleDAO {
 
-            return ArticleDaoMemoryImpl()
+            return ArticleDAOMemoryImpl()
         }
     }
 }
