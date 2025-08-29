@@ -69,4 +69,8 @@ class ArticleDaoMemoryImpl : ArticleDao{
     override fun findAll(): List<Article> {
         return articlesInMemory
     }
+
+    override fun delete(article: Article) {
+        TODO("Not yet implemented")
+    }
 }

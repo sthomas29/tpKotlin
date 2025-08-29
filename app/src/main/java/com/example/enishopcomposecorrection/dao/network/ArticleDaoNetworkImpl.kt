@@ -23,4 +23,8 @@ class ArticleDaoNetworkImpl : ArticleDao{
     override fun findAll(): List<Article> {
         TODO("Not yet implemented")
     }
+
+    override fun delete(article: Article) {
+        TODO("Not yet implemented")
+    }
 }
