@@ -5,20 +5,37 @@ import com.example.enishopcomposecorrection.dao.ArticleDAO
 import com.example.enishopcomposecorrection.dao.DaoFactory
 import com.example.enishopcomposecorrection.dao.DaoType
 
-class ArticleRepository() {
+class ArticleRepository(
 
-    private val articleDAO : ArticleDAO = DaoFactory.createArticleDao(DaoType.MEMORY)
+    private val articleDAORoomImpl: ArticleDAO
 
-    fun getArticle(id : Long) : Article? {
-        return articleDAO.findById(id)
+) {
+    private val articleDAOMemoryImpl = DaoFactory.createArticleDao(DaoType.MEMORY)
+
+    fun getArticle(id : Long, daoType: DaoType = DaoType.MEMORY) : Article? {
+        return when (daoType) {
+            DaoType.MEMORY -> articleDAOMemoryImpl.findById(id)
+            else -> articleDAORoomImpl.findById(id)
+        }
+    }
+    fun getAllArticles(daoType: DaoType = DaoType.MEMORY): List<Article> {
+        return when(daoType){
+            DaoType.MEMORY -> articleDAOMemoryImpl.findAll()
+            else -> articleDAORoomImpl.findAll()
+        }
+
+    }
+    fun addArticle(article: Article, daoType: DaoType = DaoType.MEMORY) : Long {
+        return when(daoType){
+            DaoType.MEMORY -> articleDAOMemoryImpl.insert(article)
+            else -> articleDAORoomImpl.insert(article)
+        }
     }
 
-    fun addArticle(article: Article) : Long {
-        return articleDAO.insert(article)
+    fun deleteArticle(article: Article, daoType: DaoType = DaoType.MEMORY){
+        return when(daoType){
+            DaoType.MEMORY -> articleDAOMemoryImpl.delete(article)
+            else -> articleDAORoomImpl.delete(article)
+        }
     }
-
-    fun getAllArticles(): List<Article> {
-        return articleDAO.findAll()
-    }
-
 }
