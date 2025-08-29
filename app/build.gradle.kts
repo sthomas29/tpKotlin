@@ -1,10 +1,13 @@
 import org.gradle.kotlin.dsl.implementation
 
 plugins {
-    alias(libs.plugins.androidApplication)
-    alias(libs.plugins.jetbrainsKotlinAndroid)
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
 
     kotlin("plugin.compose") version "2.2.10"
+
+    id("com.google.devtools.ksp") version "2.2.10-2.0.2"
+
 }
 
 android {
@@ -34,12 +37,10 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
+
     buildFeatures {
         compose = true
     }
@@ -53,10 +54,17 @@ android {
     }
 }
 
-dependencies {
+kotlin{
+    jvmToolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}
 
+dependencies {
+    //Core
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
+
+    // Compose
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
@@ -67,13 +75,22 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
-    debugImplementation(libs.androidx.ui.test.manifest)
+    //debugImplementation(libs.androidx.ui.test.manifest)
+
+    implementation(libs.ui)
+    implementation(libs.material3)
+    implementation(libs.ui.tooling.preview)
+    debugImplementation(libs.ui.tooling)
+
+    // Compose UI Testing
+    androidTestImplementation(libs.ui.test.junit4)
+    debugImplementation(libs.ui.test.manifest)
 
     // Lifecycle
     implementation(libs.androidx.lifecycle.runtime.ktx.v292)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     // implementation ("androidx.lifecycle:lifecycle-runtime-compose:2.7.0")
 
     // Jetpack Compose ViewModel integration
@@ -89,6 +106,22 @@ dependencies {
     implementation(libs.androidx.material.icons.extended)
 
     // Ajout implementation DataStore Preferences
-    implementation("androidx.datastore:datastore-preferences:1.1.7")
+    implementation(libs.androidx.datastore.preferences)
+
+    var roomVersion = "2.7.2"
+
+    // Room
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation(libs.androidx.room.ktx) // pour suspend et Flow
+    ksp("androidx.room:room-compiler:$roomVersion")
+
+    // Coroutines
+    implementation(libs.kotlinx.coroutines.android)
+    implementation ("androidx.room:room-runtime:$roomVersion")
+
+
+    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:$roomVersion")
+    implementation (libs.androidx.lifecycle.viewmodel.ktx)
+
 
 }
