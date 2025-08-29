@@ -1,6 +1,7 @@
 package com.example.enishopcomposecorrection.ui.screen
 
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -53,12 +54,11 @@ fun ArticleDetailScreen(
     isDarkThemeActivated: Boolean,
     onDarkThemeToggle: (Boolean) -> Unit,
 
+    // Injection ViewModel en utilisant la Factory qui fourni l'instance
+    articleDetailViewModel: ArticleDetailViewModel = viewModel(factory = ArticleDetailViewModel.Factory),
+
     // Injection de dépendances (Modifier) pour paramétrage visuel du composant
     modifier: Modifier = Modifier,
-
-    // Injection ViewModel en utilisant la Factory qui fourni l'instance
-    articleDetailViewModel: ArticleDetailViewModel = viewModel(factory = ArticleDetailViewModel.Factory)
-
 ) {
     // Méthode permettant d'initialiser l'article dans le viewModel via la méthode init
     LaunchedEffect(Unit) {
@@ -75,7 +75,7 @@ fun ArticleDetailScreen(
         modifier = modifier.padding(16.dp)
     ) {
         // Imbrication du conposant d'affichage de l'article dans la page
-        ArticleDetail(article = article)
+        ArticleDetail(article = article, articleDetailViewModel = articleDetailViewModel)
     }
 }
 
@@ -84,11 +84,16 @@ fun ArticleDetailScreen(
 fun ArticleDetail(
     // Injection des dépendances
     article: Article,
+    // injection du ViewModel
+    articleDetailViewModel: ArticleDetailViewModel,
     modifier: Modifier = Modifier,
 ) {
 
     // Récupération du contexte courant
     val context = LocalContext.current
+
+    // Récupération de l'état de la checkbox depuis le ViewModel
+    val checkFav by articleDetailViewModel.checkedFav.collectAsState()
 
     // Définition de l'affichage du composant enfant dans le parent : 1 seule colonne
     Column(
@@ -107,7 +112,6 @@ fun ArticleDetail(
                 .clickable {
                     Intent(
                         Intent.ACTION_VIEW,
-                        //Uri.parse("https://www.google.fr/search?q=eni+shop+${article.name}")
                         "https://www.google.fr/search?q=eni+shop+${article.name}".toUri()
                     ).also {
                         context.startActivity(it)
@@ -138,6 +142,7 @@ fun ArticleDetail(
             modifier = Modifier.padding(16.dp),
             textAlign = TextAlign.Justify
         )
+
         // Ajout d'un espace blanc
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -166,7 +171,24 @@ fun ArticleDetail(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(8.dp)
         ) {
-            Checkbox(checked = true, onCheckedChange = {})
+            // Adaptation du checkbox
+            Checkbox(
+                // On applique le statut en temps réel : valeur de checkFav
+                checked = checkFav, // ce n'est plus 'true'
+
+                // Application des méthodes du ViewModel + affichage Toast à chaque changement
+                // d'état de la checkbox
+                onCheckedChange = {
+                    if(it){
+                        articleDetailViewModel.addArticle()
+                        Toast.makeText(context, "Article enregistré dans vos favoris !", Toast.LENGTH_SHORT).show()
+                    }else{
+                        articleDetailViewModel.deleteArticle()
+                        Toast.makeText(context, "Article supprimé de vos favoris !", Toast.LENGTH_SHORT).show()
+                    }
+                    articleDetailViewModel.updateCheckBox()
+
+                })
             Text("Favoris ?")
         }
     }
