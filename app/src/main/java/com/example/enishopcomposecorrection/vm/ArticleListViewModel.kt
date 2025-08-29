@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.example.enishopcomposecorrection.bo.Article
+import com.example.enishopcomposecorrection.com.example.enishopcomposecorrection.db.AppDatabase
 import com.example.enishopcomposecorrection.repository.ArticleRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,7 +23,9 @@ class ArticleListViewModel(articleRepository: ArticleRepository) : ViewModel(){
     // Bloc d'initialisation exécuté à l'instanciation du ViewModel
     init {
         _categories.value = listOf("electronics", "jewelery", "men's clothing", "women's clothing")
-        _articles.value = ArticleRepository().getAllArticles()
+
+        // Utilisation du repository injecté
+        _articles.value = articleRepository.getAllArticles()
     }
 
     // Bloc static
@@ -46,7 +49,7 @@ class ArticleListViewModel(articleRepository: ArticleRepository) : ViewModel(){
                 //On retourne bien une instance de la classe ArticleListViewModel avec une injection
                 // de ArticleRepository().
                 return ArticleListViewModel(
-                    ArticleRepository()
+                    ArticleRepository(AppDatabase.getInstance(application.applicationContext).articleDAO())
                 ) as T
             }
         }
