@@ -24,9 +24,11 @@ class ArticleRepository(
         return articleAPI.getCategories()
     }
 
-    fun getArticle(id : Long, daoType: DaoType = DaoType.MEMORY) : Article? {
+    // Modification pour passer via le Service Retrofit
+    suspend fun getArticle(id : Long, daoType: DaoType = DaoType.MEMORY) : Article? {
         return when (daoType) {
-            DaoType.MEMORY -> articleDAOMemoryImpl.findById(id)
+            //DaoType.MEMORY -> articleDAOMemoryImpl.findById(id)
+            DaoType.NETWORK -> articleAPI.getArticleById(id)
             else -> articleDAORoomImpl.findById(id)
         }
     }
