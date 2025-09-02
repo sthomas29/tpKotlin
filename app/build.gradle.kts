@@ -119,9 +119,14 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation ("androidx.room:room-runtime:$roomVersion")
 
-
     implementation ("androidx.lifecycle:lifecycle-runtime-ktx:$roomVersion")
     implementation (libs.androidx.lifecycle.viewmodel.ktx)
 
+    implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.3")
+    //Moshi
+    implementation ("com.squareup.moshi:moshi:1.14.0")
+    implementation ("com.squareup.moshi:moshi-kotlin:1.14.0")
 
+    // Retrofit
+    implementation ("com.squareup.retrofit2:converter-moshi:2.9.0")
 }
