@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import com.example.enishopcomposecorrection.bo.Article
 import com.example.enishopcomposecorrection.com.example.enishopcomposecorrection.db.AppDatabase
 import com.example.enishopcomposecorrection.dao.DaoType
+import com.example.enishopcomposecorrection.dao.network.ArticleServiceAPI
 import com.example.enishopcomposecorrection.repository.ArticleRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -70,7 +71,8 @@ class ArticleDetailViewModel(private val articleRepository: ArticleRepository) :
                 return ArticleDetailViewModel(
                     ArticleRepository(
                         // injection de la connexion à la base Room pour article DAO
-                        AppDatabase.getInstance(application.applicationContext).articleDAO()
+                        AppDatabase.getInstance(application.applicationContext).articleDAO(),
+                        ArticleServiceAPI.ArticleApi.retrofitService,
                     )
                 ) as T
             }
