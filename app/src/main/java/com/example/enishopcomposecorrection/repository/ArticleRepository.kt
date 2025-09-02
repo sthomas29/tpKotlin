@@ -25,7 +25,7 @@ class ArticleRepository(
     }
 
     // Modification pour passer via le Service Retrofit
-    suspend fun getArticle(id : Long, daoType: DaoType = DaoType.MEMORY) : Article? {
+    suspend fun getArticle(id : Long, daoType: DaoType) : Article? {
         return when (daoType) {
             //DaoType.MEMORY -> articleDAOMemoryImpl.findById(id)
             DaoType.NETWORK -> articleAPI.getArticleById(id)
