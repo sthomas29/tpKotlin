@@ -29,9 +29,15 @@ class ArticleDetailViewModel(private val articleRepository: ArticleRepository) :
 
     // Initiatialisation de l'article depuis le repository
     fun initArticle(id: Long) {
-        val currentArticle = articleRepository.getArticle(id)
-        if (currentArticle != null) {
-            _article.value = currentArticle
+        viewModelScope.launch(Dispatchers.IO) {
+            val a = articleRepository.getArticle(id, DaoType.ROOM)
+            if (a != null) {
+                _checkedFav.value = true
+            }
+            val currentArticle = articleRepository.getArticle(id)
+            if (currentArticle != null) {
+                _article.value = currentArticle
+            }
         }
     }
 
