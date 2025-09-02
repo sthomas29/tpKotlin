@@ -9,7 +9,7 @@ import com.example.enishopcomposecorrection.bo.Article
 import com.example.enishopcomposecorrection.dao.ArticleDAO
 import com.example.enishopcomposecorrection.utils.DateRoomConverter
 
-@Database(entities= [Article::class], version=1)
+@Database(entities= [Article::class], version=2)
 @TypeConverters(DateRoomConverter::class)
 abstract class AppDatabase : RoomDatabase(){
 
