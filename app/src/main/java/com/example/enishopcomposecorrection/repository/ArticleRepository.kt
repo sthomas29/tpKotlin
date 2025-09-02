@@ -32,13 +32,15 @@ class ArticleRepository(
             else -> articleDAORoomImpl.findById(id)
         }
     }
-    fun getAllArticles(daoType: DaoType = DaoType.MEMORY): List<Article> {
+
+    suspend fun getAllArticles(daoType: DaoType = DaoType.NETWORK): List<Article> {
         return when(daoType){
-            DaoType.MEMORY -> articleDAOMemoryImpl.findAll()
+            DaoType.NETWORK -> articleAPI.getArticles()
             else -> articleDAORoomImpl.findAll()
         }
 
     }
+
     fun addArticle(article: Article, daoType: DaoType = DaoType.MEMORY) : Long {
         return when(daoType){
             DaoType.MEMORY -> articleDAOMemoryImpl.insert(article)
