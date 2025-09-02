@@ -1,5 +1,6 @@
 package com.example.enishopcomposecorrection.vm
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -34,10 +35,12 @@ class ArticleDetailViewModel(private val articleRepository: ArticleRepository) :
             if (a != null) {
                 _checkedFav.value = true
             }
-            val currentArticle = articleRepository.getArticle(id)
+            val currentArticle = articleRepository.getArticle(id, DaoType.NETWORK)
             if (currentArticle != null) {
                 _article.value = currentArticle
             }
+            Log.d("VM", "Article reçu a : ${a}")
+            Log.d("VM", "Article reçu current : ${currentArticle}")
         }
     }
 
@@ -85,6 +88,4 @@ class ArticleDetailViewModel(private val articleRepository: ArticleRepository) :
 
         }
     }
-
-
 }
