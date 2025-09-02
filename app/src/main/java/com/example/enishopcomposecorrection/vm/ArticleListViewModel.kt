@@ -29,26 +29,21 @@ class ArticleListViewModel(articleRepository: ArticleRepository) : ViewModel(){
     val isLoading = MutableStateFlow(true)
     // Bloc d'initialisation exécuté à l'instanciation du ViewModel
     init {
+
         // Récupération des articles via le service Retrofit
         viewModelScope.launch(Dispatchers.IO) {
-            //montrer que comme cela, c'est lancé de manière séquentiel
-            //_articles.value = articleRepository.getAllArticles()
-            //_categories.value = articleRepository.getCategories()
-            //voir pour ajouter le loading page
 
+            //montrer que comme cela, c'est lancé de manière séquentiel
             val a = async { _articles.value = articleRepository.getAllArticles() }
             val c = async {_categories.value = articleRepository.getCategories() }
             awaitAll(a, c)
             isLoading.value = false
         }
-        //_categories.value = listOf("electronics", "jewelery", "men's clothing", "women's clothing")
-
-        // Utilisation du repository injecté
-        //_articles.value = articleRepository.getAllArticles()
     }
 
     // Bloc static
     companion object {
+
         // Création via une fonction anonyme de la factory permettant l'instanciation du ViewModel
         val Factory: ViewModelProvider.Factory = object : ViewModelProvider.Factory {
 
@@ -56,11 +51,14 @@ class ArticleListViewModel(articleRepository: ArticleRepository) : ViewModel(){
             // @suppress permet de lever le possible warning en cas d'erreur de cast sur la classe <T>
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(
+
                 // On injecte le type de classe de type T (hérite de ViewModel)
                 modelClass: Class<T>,
+
                 // Android injecte une liste de paramètres pour la construction du ViewModel
                 extras: CreationExtras
             ): T {
+
                 // On va ici récupérer via les extras, l'objet 'application'
                 val application =
                     checkNotNull(extras[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY])
@@ -76,6 +74,4 @@ class ArticleListViewModel(articleRepository: ArticleRepository) : ViewModel(){
             }
         }
     }
-
-
 }
