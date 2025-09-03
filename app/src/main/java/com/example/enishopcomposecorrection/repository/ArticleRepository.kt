@@ -41,16 +41,16 @@ class ArticleRepository(
 
     }
 
-    fun addArticle(article: Article, daoType: DaoType = DaoType.MEMORY) : Long {
+    suspend fun addArticle(article: Article, daoType: DaoType = DaoType.NETWORK) : Long {
         return when(daoType){
-            DaoType.MEMORY -> articleDAOMemoryImpl.insert(article)
+            DaoType.NETWORK -> articleAPI.addArticle(article)
             else -> articleDAORoomImpl.insert(article)
         }
     }
 
-    fun deleteArticle(article: Article, daoType: DaoType = DaoType.MEMORY){
+    suspend fun deleteArticle(article: Article, daoType: DaoType = DaoType.NETWORK){
         return when(daoType){
-            DaoType.MEMORY -> articleDAOMemoryImpl.delete(article)
+            DaoType.NETWORK -> TODO()
             else -> articleDAORoomImpl.delete(article)
         }
     }
